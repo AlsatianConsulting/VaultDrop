@@ -1,0 +1,39 @@
+{
+  "name": "vaultdrop",
+  "version": "1.0.0",
+  "description": "Offline access-point appliance for encrypted container upload/download",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev:client": "npm --prefix client run dev -- --host 0.0.0.0",
+    "build": "npm --prefix client run build && tsc -p server/tsconfig.json",
+    "start": "node server/dist/index.js",
+    "lint": "npm --prefix client run lint && tsc -p server/tsconfig.json --noEmit",
+    "build:deb": "./scripts/build-deb.sh",
+    "test:stress": "node ./scripts/stress-upload-smoke.mjs",
+    "validate:package": "./scripts/validate-package.sh"
+  },
+  "keywords": [
+    "raspberry-pi",
+    "veracrypt",
+    "access-point"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/multer": "^2.0.0",
+    "concurrently": "^9.2.1",
+    "playwright": "^1.58.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

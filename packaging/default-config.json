@@ -1,0 +1,20 @@
+{
+  "ap": {
+    "ssid": "VaultDrop",
+    "encryption": "wpa2-psk",
+    "passphrase": "changeme12345",
+    "channel": 6,
+    "powerDbm": 20,
+    "macMode": "disabled",
+    "macList": [],
+    "bssidMode": "hardware",
+    "specificBssid": ""
+  },
+  "storage": {
+    "containersDir": "/var/lib/vaultdrop/containers"
+  },
+  "users": {
+    "downloadPassword": "download",
+    "adminPassword": "admin"
+  }
+}

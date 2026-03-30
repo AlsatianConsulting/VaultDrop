@@ -1,0 +1,17 @@
+[Unit]
+Description=VaultDrop AP interface preparation
+After=NetworkManager.service network.target
+Before=vaultdrop-hostapd.service vaultdrop-dnsmasq.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=VAULTDROP_APP_ROOT=/opt/vaultdrop
+Environment=VAULTDROP_DATA_DIR=/var/lib/vaultdrop
+Environment=VAULTDROP_WIFI_IFACE=wlan0
+Environment=VAULTDROP_AP_ADDRESS=192.168.5.1/24
+ExecStart=/usr/bin/bash -lc 'exec "${VAULTDROP_APP_ROOT}/scripts/configure-ap-interface.sh" "$(cat /run/vaultdrop/power-dbm 2>/dev/null || echo 20)"'
+ExecStop=/usr/bin/bash -lc 'ip addr flush dev ${VAULTDROP_WIFI_IFACE}; ip link set ${VAULTDROP_WIFI_IFACE} down'
+
+[Install]
+WantedBy=multi-user.target

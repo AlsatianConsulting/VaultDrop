@@ -1,0 +1,12 @@
+Package: vaultdrop
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: @ARCH@
+Maintainer: VaultDrop
+Depends: adduser, bleachbit, dnsmasq, hostapd, iproute2, network-manager, nginx, nodejs, rfkill, sudo, wget
+Description: Offline access-point appliance for VeraCrypt container exchange
+ VaultDrop turns a Raspberry Pi into a local-only HTTP access point for
+ creating, uploading, downloading, and securely deleting VeraCrypt containers.
+ Uploads are written into encrypted AES/SHA-512 containers on the appliance,
+ and BleachBit is used to shred staged files and optional delete targets.

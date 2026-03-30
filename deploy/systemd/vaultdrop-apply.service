@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply VaultDrop access point configuration
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/user/appliance/scripts/apply-system-config.sh
+
+[Install]
+WantedBy=multi-user.target

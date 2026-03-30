@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
+  systemctl stop vaultdrop-hostapd.service vaultdrop-dnsmasq.service vaultdrop-ap.service vaultdrop.service nginx.service 2>/dev/null || true
+  systemctl disable vaultdrop-hostapd.service vaultdrop-dnsmasq.service vaultdrop-ap.service vaultdrop.service 2>/dev/null || true
+fi
+
+exit 0

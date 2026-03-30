@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+APP_ROOT=/opt/vaultdrop
+DATA_DIR=/var/lib/vaultdrop
+DEFAULT_CONFIG=/usr/share/vaultdrop/default-config.json
+SYSTEMD_DIR=/etc/systemd/system
+
+install -d -m 0755 "$DATA_DIR" "$DATA_DIR/containers"
+
+if [ ! -f "$DATA_DIR/config.json" ]; then
+  install -m 0644 "$DEFAULT_CONFIG" "$DATA_DIR/config.json"
+fi
+
+chmod 0755 "$APP_ROOT"/scripts/*.sh
+
+# Install VaultDrop systemd units from packaged templates.
+install -m 0644 "$APP_ROOT/deploy/systemd/vaultdrop.service" "$SYSTEMD_DIR/vaultdrop.service"
+install -m 0644 "$APP_ROOT/deploy/systemd/vaultdrop-ap.service" "$SYSTEMD_DIR/vaultdrop-ap.service"
+install -m 0644 "$APP_ROOT/deploy/systemd/vaultdrop-dnsmasq.service" "$SYSTEMD_DIR/vaultdrop-dnsmasq.service"
+install -m 0644 "$APP_ROOT/deploy/systemd/vaultdrop-hostapd.service" "$SYSTEMD_DIR/vaultdrop-hostapd.service"
+
+# Runtime dependencies are declared in DEBIAN control `Depends`.
+# Do not invoke apt/dpkg from postinst because dpkg holds the frontend lock.
+VAULTDROP_APP_ROOT="$APP_ROOT" VAULTDROP_DATA_DIR="$DATA_DIR" "$APP_ROOT/scripts/apply-system-config.sh"
+
+exit 0

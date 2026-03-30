@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply VaultDrop access point configuration
+After=network.target
+
+[Service]
+Type=oneshot
+Environment=VAULTDROP_APP_ROOT=/opt/vaultdrop
+Environment=VAULTDROP_DATA_DIR=/var/lib/vaultdrop
+ExecStart=/opt/vaultdrop/scripts/apply-system-config.sh
+
+[Install]
+WantedBy=multi-user.target

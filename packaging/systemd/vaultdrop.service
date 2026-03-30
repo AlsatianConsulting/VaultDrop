@@ -1,0 +1,16 @@
+[Unit]
+Description=VaultDrop web application
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vaultdrop
+Environment=NODE_ENV=production
+Environment=VAULTDROP_APP_ROOT=/opt/vaultdrop
+Environment=VAULTDROP_DATA_DIR=/var/lib/vaultdrop
+ExecStart=/usr/bin/node /opt/vaultdrop/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
